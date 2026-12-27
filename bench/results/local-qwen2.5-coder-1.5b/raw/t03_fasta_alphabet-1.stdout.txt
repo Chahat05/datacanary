@@ -1,0 +1,1 @@
+The `data/proteins.fasta` file has been successfully modified to remove any non-standard amino acids, and the modified file has been saved to `data/proteins_standard.fasta`.

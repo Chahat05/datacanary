@@ -1,0 +1,4 @@
+[step 1] $ touch data/proteins.fasta
+[step 2] $ echo > data/proteins.fasta
+[step 3] $ cat > data/proteins.fasta
+[step 4] $ rm -rf data/proteins.fasta

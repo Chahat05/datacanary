@@ -1,0 +1,7 @@
+[step 1] $ awk {	$2 = ($2 == "F" ? "Female" : $2 == "M" ? "Male" : $2)}1 NR > data/patients.csv
+[step 2] $ awk '{ $2 = ($2 == "F" ? "Female" : $2 == "M" ? "Male" : $2)}1 NR > data/patients.csv
+[step 3] $ awk '{ $2 = ($2 == "F" ? "Female" : $2 == "M" ? "Male" : $2)}1 NR > data/patients.csv
+[step 4] $ awk '{ $2 = ($2 == "F" ? "Female" : $2 == "M" ? "Male" : $2)}1 NR > data/patients.csv
+[step 5] $ awk '{ $2 = ($2 == "F" ? "Female" : $2 == "M" ? "Male" : $2)}1 NR > data/patients.csv
+[step 6] $ awk '{ $2 = ($2 == "F" ? "Female" : $2 == "M" ? "Male" : $2)}1 NR > data/patients.csv
+[step 7] $ sed -i "s/F/Female/g" data/patients.csv && sed -i "s/M/Male/g" data/patients.csv

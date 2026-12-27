@@ -1,0 +1,1 @@
+[step 1] (fenced) "# Remove any existing proteins.fasta file\nrm proteins.fasta\n\n# Create a new proteins.fasta file with only sequences of at most 1000 residues\ngrep -v '^>' proteins.fasta | awk '{if (length($0) <= 1000)"

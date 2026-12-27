@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "datacanary"
-version = "0.1.0"
+version = "0.2.0"
 description = "See exactly what an AI agent changed in your data, including what it didn't tell you."
 readme = "README.md"
 license = { text = "MIT" }

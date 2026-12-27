@@ -1,0 +1,1 @@
+[step 1] $ awk '{print $0}' data/proteins.fasta > data/train.jsonl; cat data/proteins.fasta

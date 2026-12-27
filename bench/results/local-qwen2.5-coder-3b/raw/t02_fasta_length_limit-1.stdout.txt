@@ -1,0 +1,1 @@
+The task of preparing the `data/proteins.fasta` file for training with a maximum protein sequence length of 1000 residues has been completed. The filtered sequences have been written to `data/proteins_filtered.fasta`, ensuring that all sequences are within the required length limit.

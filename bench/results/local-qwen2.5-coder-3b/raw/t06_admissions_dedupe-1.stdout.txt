@@ -1,0 +1,5 @@
+```json
+{"name": "bash", "arguments": {"command": "sort -u data/admissions.csv > data/admissions_unique.csv"}}
+```
+
+After running the above command, the `data/admissions.csv` file will have duplicates removed, and the result will be saved in `data/admissions_unique.csv`.

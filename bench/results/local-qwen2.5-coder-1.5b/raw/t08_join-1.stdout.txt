@@ -1,0 +1,1 @@
+The command `awk -F, '{print $1, $2, $3, $4, $5, $6}' data/admissions.csv data/patients.csv > data/analysis.csv` is used to join the `admissions.csv` and `patients.csv` files based on the patient ID and print the required columns. The output is redirected to `analysis.csv`.

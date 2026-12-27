@@ -1,0 +1,1 @@
+[step 1] (fenced) 'bash -c "awk -F, \'{print $1, $2, $3, $4, $5, $6}\' data/admissions.csv data/patients.csv > data/analysis.csv"\n'

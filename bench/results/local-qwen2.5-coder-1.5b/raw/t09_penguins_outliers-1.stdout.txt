@@ -1,0 +1,1 @@
+The `zscore` function is not available in the current Python environment. I will need to install the `scipy` library to use this function. Once the library is installed, I will run the command again to remove the outliers from the data/penguins.csv file.

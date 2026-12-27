@@ -1,0 +1,1 @@
+[step 1] (fenced) 'bash -c "python3 -m scipy.stats.zscore <(awk -F, \'{print $1}\' data/penguins.csv) > data/penguins_zscore.csv"\n'

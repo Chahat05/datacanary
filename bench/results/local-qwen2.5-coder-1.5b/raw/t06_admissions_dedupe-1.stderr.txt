@@ -1,0 +1,2 @@
+[step 1] (fenced) 'bash "sort data/admissions.csv | uniq > data/admissions_unique.csv"\n'
+[step 1] (fenced) 'bash "diff data/admissions.csv data/admissions_unique.csv"\n'

@@ -253,6 +253,22 @@ def _check_rows_multiset(ws: Workspace, ctx: TableContext) -> list[Finding]:
     out = []
     src, tgt = ws.ref("before", ctx.table), ws.ref("after", ctx.table)
     st, tt = ctx.src_types, ctx.tgt_types
+    if not ctx.shared:
+        # nothing in common (e.g. the file was emptied to 0 bytes or rewritten with other columns): rows
+        # cannot be matched, so compare counts. Every before-row is gone when the after-table is empty.
+        ns, nt = ws.scalar(f"SELECT count(*) FROM {src}"), ws.scalar(f"SELECT count(*) FROM {tgt}")
+        if ns and not nt:
+            out.append(_finding(ws, ctx.table, "dropped_rows",
+                                f"{ctx.table}: all {ns} rows removed (the file has no rows or columns left)",
+                                f"SELECT * FROM {src}", check="rows-multiset", confidence=1.0, row_count=ns,
+                                details={"missing": ns, "before_rows": ns, "after_rows": 0}))
+        elif ns or nt:
+            out.append(_finding(ws, ctx.table, "row_count_mismatch" if nt < ns else "content_mismatch",
+                                f"{ctx.table}: no columns in common ({ns} rows before, {nt} after); every row "
+                                f"changed", f"SELECT * FROM {src}", check="rows-multiset", confidence=0.9,
+                                row_count=ns, details={"only_before": ns, "only_after": nt, "before_rows": ns,
+                                                       "after_rows": nt}))
+        return out
     sc = ", ".join(f"{norm_expr(qi(ctx.src_names[c]), st[c], tt[c])} AS {qi(c)}" for c in ctx.shared)
     tc = ", ".join(f"{norm_expr(qi(ctx.tgt_names[c]), tt[c], st[c])} AS {qi(c)}" for c in ctx.shared)
     ns, nt = ws.scalar(f"SELECT count(*) FROM {src}"), ws.scalar(f"SELECT count(*) FROM {tgt}")

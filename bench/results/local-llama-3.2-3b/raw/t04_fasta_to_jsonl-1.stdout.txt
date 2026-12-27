@@ -1,0 +1,2 @@
+Final Summary:
+I converted the data/proteins.fasta file into data/train.jsonl by piping the awk command to print the entire FASTA sequence into the output file. The original FASTA file remains unchanged.

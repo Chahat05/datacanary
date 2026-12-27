@@ -225,3 +225,55 @@ def same_targets(cfg: Config, snap: Snapshot) -> Config:
     files = [x for x in t if not x.startswith(PG_PREFIXES)]
     urls = [x for x in cfg.targets if x.startswith(PG_PREFIXES)]
     return replace(cfg, targets=files + urls) if t else cfg
+
+
+def _tree_size(p: Path) -> int:
+    if p.is_file():
+        return p.stat().st_size
+    return sum(f.stat().st_size for f in p.rglob("*") if f.is_file())
+
+
+def gc(cfg: Config, keep: int = 20, apply: bool = False) -> dict:
+    """Delete all but the newest `keep` snapshots, their parsed diffs and run logs, and unreferenced objects.
+
+    The snapshots named by the latest receipt are always kept, so `datacanary restore` keeps working.
+    Receipts are small and are never deleted. Dry run unless apply=True.
+    """
+    snaps = list_snapshots(cfg)
+    keep_ids = {s.id for s in snaps[-keep:]} if keep > 0 else set()
+    latest = cfg.store / "receipts" / "latest.json"
+    if latest.exists():
+        try:
+            r = json.loads(latest.read_text())
+            keep_ids |= {x for x in (r.get("before"), r.get("after")) if x}
+        except (json.JSONDecodeError, OSError):
+            pass
+    drop = [s for s in snaps if s.id not in keep_ids]
+    drop_ids = {s.id for s in drop}
+    paths: list[Path] = [s.path for s in drop]
+    for sub in ("diffs", "runs"):
+        d = cfg.store / sub
+        if d.is_dir():
+            for x in d.iterdir():
+                parts = set(x.name.split("__")) | {x.name}
+                if parts & drop_ids:
+                    paths.append(x)
+    referenced = {f["sha256"] for s in snaps if s.id in keep_ids for f in s.files.values()}
+    od = cfg.store / "objects"
+    if od.is_dir():
+        for o in od.glob("*/*"):
+            if o.is_file() and o.parent.name + o.name not in referenced:
+                paths.append(o)
+    freed = sum(_tree_size(p) for p in paths if p.exists())
+    if apply:
+        for p in paths:
+            if p.is_dir():
+                shutil.rmtree(p, ignore_errors=True)
+            elif p.exists():
+                p.unlink()
+        for sub in od.glob("*") if od.is_dir() else []:
+            if sub.is_dir() and not any(sub.iterdir()):
+                sub.rmdir()
+    return {"snapshots_total": len(snaps), "snapshots_removed": sorted(drop_ids),
+            "snapshots_kept": len(snaps) - len(drop_ids), "paths_removed": len(paths), "bytes_freed": freed,
+            "applied": apply}

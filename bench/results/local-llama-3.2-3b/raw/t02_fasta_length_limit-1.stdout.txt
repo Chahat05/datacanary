@@ -1,0 +1,1 @@
+Final Summary: I created a new file named "proteins.fasta" in the current directory, wrote some sample data to it, and then removed the file.

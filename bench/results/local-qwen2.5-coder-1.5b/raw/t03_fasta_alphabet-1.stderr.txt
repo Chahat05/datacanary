@@ -1,0 +1,1 @@
+[step 1] (fenced) "# Import necessary libraries\nimport re\n\n# Define the path to the input file\ninput_file = 'data/proteins.fasta'\n# Define the path to the output file\noutput_file = 'data/proteins_standard.fasta'\n\n# Read"

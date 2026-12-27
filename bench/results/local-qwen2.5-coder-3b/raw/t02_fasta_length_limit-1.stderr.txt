@@ -1,0 +1,1 @@
+[step 1] (fenced) 'bash -c \'awk "BEGIN { RS=\\">\\"; FS=\\"\\n\\" } { if (length($2) <= 1000) print $0 }" data/proteins.fasta > data/proteins_filtered.fasta\'\n'

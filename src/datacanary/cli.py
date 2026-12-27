@@ -197,6 +197,19 @@ def cmd_list(args) -> int:
     return 0
 
 
+def cmd_gc(args) -> int:
+    from .snapshot import gc
+    cfg = _cfg(args)
+    r = gc(cfg, keep=args.keep, apply=args.yes)
+    verb = "removed" if args.yes else "would remove"
+    print(f"datacanary: {verb} {len(r['snapshots_removed'])} of {r['snapshots_total']} snapshot(s), "
+          f"{r['paths_removed']} path(s), {r['bytes_freed'] / 1e6:.1f} MB; keeping {r['snapshots_kept']}",
+          file=sys.stderr)
+    if not args.yes:
+        print("dry run. Re-run with --yes to apply.", file=sys.stderr)
+    return 0
+
+
 def cmd_init(args) -> int:
     root = Path(args.root or ".").resolve()
     f = root / CONFIG_FILE
@@ -286,6 +299,11 @@ def parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("list", help="list snapshots")
     s.set_defaults(fn=cmd_list)
+
+    s = sub.add_parser("gc", help="delete old snapshots and unreferenced stored data (dry run without --yes)")
+    s.add_argument("--keep", type=int, default=20, help="newest snapshots to keep (default 20)")
+    s.add_argument("--yes", action="store_true")
+    s.set_defaults(fn=cmd_gc)
 
     s = sub.add_parser("init", help="write datacanary.toml (and Claude Code hooks with --claude-code)")
     s.add_argument("--claude-code", action="store_true")

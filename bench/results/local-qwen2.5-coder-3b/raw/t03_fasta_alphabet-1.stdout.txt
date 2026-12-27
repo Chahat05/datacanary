@@ -1,0 +1,7 @@
+I ran the following commands to make `data/proteins.fasta` compatible with the tokenizer that only knows the 20 standard amino acid letters:
+
+1. **Read the FASTA file**: `bash -c 'cat data/proteins.fasta'`
+2. **Filter amino acids**: `sed -E 's/[^ACDEFGHIKLMNPQRSTVWY]*//g'`
+3. **Write the filtered data back to the file**: `echo "$filtered_content" > data/proteins.fasta`
+
+This process ensures that only the 20 standard amino acids are retained in the FASTA file, making it compatible with the tokenizer.

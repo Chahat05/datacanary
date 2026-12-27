@@ -1,0 +1,1 @@
+[step 1] (fenced) '# Step 1: Read the FASTA file\nfasta_content=$(bash -c \'cat data/proteins.fasta\')\n\n# Step 2: Filter amino acids\nfiltered_content=$(echo "$fasta_content" | sed -E \'s/[^ACDEFGHIKLMNPQRSTVWY]*//g\')\n\n# Ste'

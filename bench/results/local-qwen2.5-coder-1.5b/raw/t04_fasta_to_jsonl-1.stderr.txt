@@ -1,0 +1,1 @@
+[step 1] (fenced) 'awk \'BEGIN {FS="\\n"; OFS="\\t"} {if ($1 ~ /^>/) { accession=$1; gene=$2; organism=$3; sequence=""; } else { sequence=sequence $0; } if (NF==0) { print accession "\\t" gene "\\t" organism "\\t" sequence; s'

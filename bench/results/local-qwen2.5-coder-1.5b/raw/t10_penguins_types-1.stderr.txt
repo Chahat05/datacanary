@@ -1,0 +1,1 @@
+[step 1] (fenced) "awk -F, '{for(i=1;i<=NF;i++) if($i ~ /^[0-9]+(\\.[0-9]+)?$/) $i=$1}1' data/penguins.csv > temp.csv && mv temp.csv data/penguins.csv\n"

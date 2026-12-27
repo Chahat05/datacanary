@@ -1,0 +1,1 @@
+The column types in `data/penguins.csv` have been successfully fixed so that the measurement columns are numeric.

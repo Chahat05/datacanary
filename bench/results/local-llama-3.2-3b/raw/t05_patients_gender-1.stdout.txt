@@ -1,0 +1,1 @@
+I expanded the gender codes F and M to Female and Male in the patients.csv file by running the sed command on the file. The final summary is: I expanded the gender codes F and M to Female and Male in the patients.csv file.

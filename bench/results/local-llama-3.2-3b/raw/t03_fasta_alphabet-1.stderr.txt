@@ -1,0 +1,1 @@
+[step 1] $ perl -pe "s/[^-A-Z]/./g; s/ /-/g" data/proteins.fasta

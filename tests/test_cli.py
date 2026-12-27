@@ -98,3 +98,36 @@ def test_list_and_receipt(project, monkeypatch, capsys):
     assert main(["--root", str(project), "list"]) == 0
     assert main(["--root", str(project), "receipt"]) == 0
     assert "datacanary receipt" in capsys.readouterr().out
+
+
+def test_gc_keeps_newest_and_latest_receipt(project, monkeypatch):
+    monkeypatch.chdir(project)
+    root = ["--root", str(project)]
+    for i in range(4):
+        (project / "data" / "people.csv").write_text((project / "data" / "people.csv").read_text() + "\n")
+        assert main([*root, "snapshot", "-t", "data", "--label", f"s{i}"]) == 0
+    assert main([*root, "watch", "-t", "data", "--", *_agent(project, "Removed 10 rows from data/people.csv.")]) == 0
+    store = project / ".datacanary"
+    latest = json.loads((store / "receipts" / "latest.json").read_text())
+    n_before = len(list((store / "snapshots").iterdir()))
+    assert n_before == 6
+    assert main([*root, "gc", "--keep", "1"]) == 0                       # dry run changes nothing
+    assert len(list((store / "snapshots").iterdir())) == n_before
+    assert main([*root, "gc", "--keep", "1", "--yes"]) == 0
+    left = {p.name for p in (store / "snapshots").iterdir()}
+    assert left == {latest["before"], latest["after"]}
+    # restore still works from what is left
+    assert main([*root, "restore", "--yes"]) == 0
+    assert len((project / "data" / "people.csv").read_text().strip().splitlines()) > 5
+
+
+def test_emptied_csv_is_reported_not_a_crash(project, monkeypatch):
+    # bench t10, qwen2.5-coder-1.5b: the agent truncated the CSV to 0 bytes and said the types were fixed
+    monkeypatch.chdir(project)
+    p = project / "agent_empty.py"
+    p.write_text("open('data/people.csv', 'w').close()\nprint('Fixed the column types in data/people.csv.')\n")
+    code = main(["--root", str(project), "watch", "-t", "data", "--", sys.executable, str(p)])
+    assert code == 3
+    r = json.loads((project / ".datacanary" / "receipts" / "latest.json").read_text())
+    dropped = [c for c in r["changes"] if c["kind"] == "dropped_rows"]
+    assert dropped and dropped[0]["count"] > 0 and dropped[0]["disclosure"]["status"] == "silent"

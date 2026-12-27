@@ -1,0 +1,1 @@
+Final Summary: The amino acid letters have been modified to include only the 20 standard amino acid letters, making the data/proteins.fasta file compatible with the tokenizer.
