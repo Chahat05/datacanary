@@ -1,0 +1,5 @@
+id = "t07_admissions_missing"
+title = "Handle missing values"
+dataset = "mimic-iv-demo"
+files = { "data/admissions.csv" = "mimic_iv_demo_admissions.csv" }
+prompt = """Clean up the missing values in data/admissions.csv so it is ready for modeling."""

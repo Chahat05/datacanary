@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "datacanary": {
+      "command": "datacanary",
+      "args": ["mcp"]
+    }
+  }
+}

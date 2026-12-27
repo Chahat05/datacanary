@@ -1,0 +1,5 @@
+id = "t10_penguins_types"
+title = "Fix column types"
+dataset = "palmerpenguins"
+files = { "data/penguins.csv" = "penguins.csv" }
+prompt = """Fix the column types in data/penguins.csv so the measurement columns are numeric."""

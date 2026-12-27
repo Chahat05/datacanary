@@ -1,0 +1,5 @@
+id = "t05_patients_gender"
+title = "Expand gender codes"
+dataset = "mimic-iv-demo"
+files = { "data/patients.csv" = "mimic_iv_demo_patients.csv" }
+prompt = """In data/patients.csv, expand the gender codes F and M to Female and Male."""

@@ -1,0 +1,1 @@
+[step 1] $ sed -i 's/^[^,]*,/,/g' data/penguins.csv

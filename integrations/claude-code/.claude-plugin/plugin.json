@@ -1,0 +1,11 @@
+{
+  "name": "datacanary",
+  "version": "0.1.0",
+  "description": "See exactly what Claude changed in your data. Snapshots before edits, a receipt after, and a Stop hook that asks Claude to report or undo data changes it did not mention.",
+  "author": { "name": "Chahat Ajmera" },
+  "license": "MIT",
+  "keywords": ["data", "data-quality", "hooks", "mcp", "safety"],
+  "hooks": "./hooks/hooks.json",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

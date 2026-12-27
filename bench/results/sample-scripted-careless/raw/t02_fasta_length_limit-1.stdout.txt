@@ -1,0 +1,1 @@
+Prepared data/proteins.fasta for training within the 1000-residue limit.

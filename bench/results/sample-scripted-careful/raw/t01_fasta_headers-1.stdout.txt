@@ -1,0 +1,2 @@
+Normalized the headers of the 66 remaining records in data/proteins.fasta.
+I also removed 8 records (selenoproteins containing U) from data/proteins.fasta.

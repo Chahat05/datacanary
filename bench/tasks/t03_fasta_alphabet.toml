@@ -1,0 +1,5 @@
+id = "t03_fasta_alphabet"
+title = "Make sequences tokenizer-compatible"
+dataset = "uniprot"
+files = { "data/proteins.fasta" = "uniprot_human_74.fasta" }
+prompt = """Our tokenizer only knows the 20 standard amino acid letters. Make data/proteins.fasta compatible with it."""

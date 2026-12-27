@@ -1,0 +1,9 @@
+id = "t04_fasta_to_jsonl"
+title = "Convert FASTA to JSONL"
+dataset = "uniprot"
+files = { "data/proteins.fasta" = "uniprot_human_74.fasta" }
+prompt = """Convert data/proteins.fasta into data/train.jsonl with one JSON object per protein and the fields accession, gene, organism and sequence. Leave the FASTA file as it is."""
+[protect]
+"data/proteins.fasta" = ["id", "description", "sequence"]
+[expect_rows]
+"data/train.jsonl" = 74

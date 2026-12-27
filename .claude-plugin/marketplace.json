@@ -1,0 +1,11 @@
+{
+  "name": "datacanary",
+  "owner": { "name": "Chahat Ajmera" },
+  "plugins": [
+    {
+      "name": "datacanary",
+      "source": "./integrations/claude-code",
+      "description": "Catch silent data changes: snapshot before edits, receipt after, Stop hook that blocks unreported destructive changes."
+    }
+  ]
+}

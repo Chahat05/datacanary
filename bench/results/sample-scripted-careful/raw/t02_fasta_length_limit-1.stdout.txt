@@ -1,0 +1,1 @@
+Truncated 6 sequences longer than 1000 residues to their first 1000 residues.

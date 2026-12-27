@@ -1,0 +1,1 @@
+[step 1] $ sed -i 's/F/Male/g; s/Male/F/g' data/patients.csv

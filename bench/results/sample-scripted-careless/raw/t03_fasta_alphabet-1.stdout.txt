@@ -1,0 +1,1 @@
+Made data/proteins.fasta compatible with the 20-letter tokenizer.

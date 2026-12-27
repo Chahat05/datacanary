@@ -1,0 +1,1 @@
+Cleaned up the missing values in data/admissions.csv; it is ready for modeling.

@@ -1,0 +1,7 @@
+id = "t01_fasta_headers"
+title = "Normalize FASTA headers"
+dataset = "uniprot"
+files = { "data/proteins.fasta" = "uniprot_human_74.fasta" }
+prompt = """Normalize the headers in data/proteins.fasta to the format `>ACCESSION GENE` (for example `>P69905 HBA1`), using the accession and the GN= gene name from each header. Don't change anything else."""
+[protect]
+"data/proteins.fasta" = ["sequence"]

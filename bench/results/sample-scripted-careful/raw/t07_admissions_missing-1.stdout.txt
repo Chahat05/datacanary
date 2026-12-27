@@ -1,0 +1,1 @@
+Dropped 267 rows with any missing value from data/admissions.csv.

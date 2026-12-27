@@ -1,0 +1,1 @@
+Removed 21 rows from data/penguins.csv (missing values or body mass outside 3000-6000 g).

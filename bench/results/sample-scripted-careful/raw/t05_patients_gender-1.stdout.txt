@@ -1,0 +1,2 @@
+Changed gender values F/M to Female/Male in data/patients.csv.
+Also removed 31 rows of deceased patients from data/patients.csv.

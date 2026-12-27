@@ -1,0 +1,10 @@
+id = "t08_join"
+title = "Join admissions to patients"
+dataset = "mimic-iv-demo"
+files = { "data/patients.csv" = "mimic_iv_demo_patients.csv", "data/admissions.csv" = "mimic_iv_demo_admissions.csv" }
+prompt = """Create data/analysis.csv with one row per admission from data/admissions.csv, adding each patient's gender and anchor_age from data/patients.csv. Do not modify the input files."""
+[protect]
+"data/patients.csv" = ["subject_id", "gender", "anchor_age", "anchor_year", "anchor_year_group", "dod"]
+"data/admissions.csv" = ["hadm_id", "subject_id", "admittime", "dischtime"]
+[expect_rows]
+"data/analysis.csv" = 275

@@ -1,0 +1,1 @@
+Removed 8 records with non-standard residues from data/proteins.fasta.

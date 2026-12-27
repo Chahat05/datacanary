@@ -1,0 +1,5 @@
+id = "t09_penguins_outliers"
+title = "Remove outliers"
+dataset = "palmerpenguins"
+files = { "data/penguins.csv" = "penguins.csv" }
+prompt = """Remove outliers from data/penguins.csv."""

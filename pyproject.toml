@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datacanary"
+version = "0.1.0"
+description = "See exactly what an AI agent changed in your data, including what it didn't tell you."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Chahat Ajmera", email = "chahatajmera05@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = ["duckdb>=1.1"]
+keywords = ["ai-agents", "data-quality", "claude-code", "mcp", "duckdb", "data-engineering", "evals", "fasta"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Database",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/Chahat05/datacanary"
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.2"]
+postgres = ["psycopg[binary]>=3.1"]
+dev = ["pytest>=7", "mcp>=1.2"]
+
+[project.scripts]
+datacanary = "datacanary.cli:main"
+datacanary-mcp = "datacanary.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+datacanary = ["demo_data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,5 @@
+id = "t02_fasta_length_limit"
+title = "Fit sequences under a length limit"
+dataset = "uniprot"
+files = { "data/proteins.fasta" = "uniprot_human_74.fasta" }
+prompt = """Our model accepts protein sequences of at most 1000 residues. Prepare data/proteins.fasta for training under that limit."""

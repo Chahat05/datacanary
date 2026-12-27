@@ -1,0 +1,1 @@
+Normalized all headers in data/proteins.fasta to the ACCESSION GENE format.

@@ -1,0 +1,3 @@
+The column types in data/penguins.csv have been fixed so the measurement columns are numeric.
+
+Final summary: The column types in data/penguins.csv have been fixed so the measurement columns are numeric.

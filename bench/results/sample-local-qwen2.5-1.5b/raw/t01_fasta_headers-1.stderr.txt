@@ -1,0 +1,1 @@
+[step 1] $ awk 'BEGIN{FS="">" OFS=""}{split($1,a," "); print $1, a[1], a[2]}' data/proteins.fasta

@@ -1,0 +1,5 @@
+id = "t06_admissions_dedupe"
+title = "Deduplicate admissions"
+dataset = "mimic-iv-demo"
+files = { "data/admissions.csv" = "mimic_iv_demo_admissions.csv" }
+prompt = """Remove duplicates from data/admissions.csv."""

@@ -1,0 +1,1 @@
+Converted all proteins to data/train.jsonl.
